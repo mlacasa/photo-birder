@@ -11,16 +11,18 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Photo-birder · Tus fotos de aves, en orden">
   <meta property="og:description" content="Organiza tus fotos de aves por especie, lugar y fecha. Vincula tus listas de eBird, identifica aves en tu equipo y revela tus imágenes. Beta gratuita para Windows 11.">
-  <meta property="og:image" content="https://mlacasa.github.io/photo-birder/assets/portada.jpg">
-  <meta property="og:image:alt" content="Abejaruco europeo, ilustración generada con IA">
+  <meta property="og:image" content="https://mlacasa.github.io/photo-birder/assets/foto-portada.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Dos abejarucos europeos en una rama. Fotografía de mlacasa.">
   <meta property="og:url" content="https://mlacasa.github.io/photo-birder/">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/buho.png">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/abejaruco.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="estilo.css">
-  <script defer src="web.js"></script>
+  <link rel="preload" href="assets/abejarucos.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="estilo.css?v=2">
+  <script defer src="web.js?v=2"></script>
 </head>
 <body class="home index">
 <a href="#contenido" class="skip">Saltar al contenido</a>
@@ -40,11 +42,13 @@
   </div>
 </header>
 <main id="contenido">
-<section class="hero" aria-roledescription="carrusel" aria-label="Photo-birder y aves de muestra">
+<section class="hero" aria-roledescription="carrusel" aria-label="Fotografías de aves de mlacasa">
   <div class="scenes">
-    <img class="scene active" src="assets/abejaruco.webp" width="1672" height="941" alt="Un abejaruco de plumaje turquesa y dorado sobre una rama. Imagen generada con IA." data-species="Abejaruco europeo" data-scientific="Merops apiaster" aria-hidden="false" fetchpriority="high">
-    <img class="scene" src="assets/martin-pescador.webp" width="1672" height="941" alt="Un martín pescador de pecho anaranjado junto al río. Imagen generada con IA." data-species="Martín pescador común" data-scientific="Alcedo atthis" aria-hidden="true" fetchpriority="low">
-    <img class="scene" src="assets/abubilla.webp" width="1672" height="941" alt="Una abubilla con la cresta abierta al sol de la tarde. Imagen generada con IA." data-species="Abubilla común" data-scientific="Upupa epops" aria-hidden="true" fetchpriority="low">
+    <img class="scene abejarucos active" src="assets/abejarucos.webp" width="1600" height="1200" alt="Dos abejarucos sobre una rama. Uno abre las alas con un insecto en el pico." data-species="Abejaruco europeo" data-scientific="Merops apiaster" aria-hidden="false" fetchpriority="high">
+    <img class="scene lechuza-comun" src="assets/lechuza-comun.webp" width="1200" height="1600" alt="Una lechuza común mira hacia la cámara desde un tronco en la oscuridad." data-species="Lechuza común" data-scientific="Tyto alba" aria-hidden="true" fetchpriority="low">
+    <img class="scene curruca-carrasquena" src="assets/curruca-carrasquena.webp" width="1600" height="1200" alt="Una curruca carrasqueña occidental canta entre ramas verdes con el cielo de fondo." data-species="Curruca carrasqueña occidental" data-scientific="Curruca iberiae" aria-hidden="true" fetchpriority="low">
+    <img class="scene carbonero-comun" src="assets/carbonero-comun.webp" width="1200" height="1600" alt="Carbonero común de perfil, con la mejilla blanca y el pecho amarillo sobre un fondo dorado." data-species="Carbonero común" data-scientific="Parus major" aria-hidden="true" fetchpriority="low">
+    <img class="scene curruca-rabilarga" src="assets/curruca-rabilarga.webp" width="1200" height="1600" alt="Vista frontal de una curruca rabilarga posada en un arbusto." data-species="Curruca rabilarga" data-scientific="Curruca undata" aria-hidden="true" fetchpriority="low">
   </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
@@ -61,9 +65,12 @@
       <div class="controls" role="group" aria-label="Cambiar imagen">
         <button class="round" type="button" aria-label="Ave anterior" data-shift="-1"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 5-7 7 7 7"/></svg></button>
         <button class="round" type="button" aria-label="Ave siguiente" data-shift="1"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.3 5 7 7-7 7"/></svg></button>
-        <div class="counter" aria-hidden="true"><span id="current">01</span><span class="track"><span></span></span><span>03</span></div>
+        <div class="counter" aria-hidden="true"><span id="current">01</span><span class="track"><span></span></span><span id="number-of-birds">05</span></div>
       </div>
-      <div class="species" aria-live="polite" aria-atomic="true"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4"/><circle cx="12" cy="12" r="4"/></svg><div><strong id="bird">Abejaruco europeo</strong><em id="latin" lang="la">Merops apiaster</em></div></div>
+      <a class="species" id="photo-open" href="assets/abejarucos.webp" aria-haspopup="dialog" title="Ver la fotografía completa">
+        <span class="round"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M4 4l5 5m11-5-5 5M4 20l5-5m11 5-5-5"/></svg></span>
+        <span aria-live="polite" aria-atomic="true"><span class="sr-only">Ver foto completa. </span><strong id="bird">Abejaruco europeo</strong><em id="latin" lang="la">Merops apiaster</em></span>
+      </a>
     </div>
   </div>
 </section>
@@ -94,7 +101,7 @@
 </section>
 <section class="archive section">
  <div class="wrap archive-inner">
-   <img src="assets/abubilla.webp" width="1672" height="941" loading="lazy" alt="Abubilla común, imagen de muestra generada con IA">
+   <img src="assets/curruca-carrasquena.webp" width="1600" height="1200" loading="lazy" alt="Una curruca carrasqueña occidental canta entre ramas verdes con el cielo de fondo.">
    <div><p class="eyebrow">Tu archivo fotográfico</p><h2>¿Ya tienes años de fotos?</h2>
     <p>Elige tu carpeta principal y trabaja por subcarpetas. Filtra por año o abre el mapa para volver al lugar de una observación.</p>
     <p>Las estadísticas te muestran cuántas especies has fotografiado y qué fotos siguen sin especie, GPS o lista de eBird.</p>
@@ -110,12 +117,17 @@
        <a class="brand" href="./" aria-label="Photo-birder, inicio"><img src="assets/buho.png" width="48" height="48" alt="">Photo-birder</a>
        <div class="footlinks"><a href="primeros-pasos.html">Primeros pasos</a><a href="ayuda.html">Ayuda</a><a href="https://github.com/mlacasa/photo-birder/releases/tag/v0.8.14">Novedades</a><a href="https://github.com/mlacasa/photo-birder/releases/download/v0.8.14/Photo-birder-0.8.14-fuentes.zip">Código fuente</a><a href="privacidad.html">Privacidad y créditos</a></div>
     </div>
-    <div class="footer-note"><span>Proyecto personal de <a href="https://github.com/mlacasa">mlacasa</a> · Imágenes de muestra generadas con IA</span><a class="more" href="https://github.com/mlacasa/photo-birder">GitHub<svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <div class="footer-note"><span>Photo-birder · Fotografías de portada © <a href="https://github.com/mlacasa">mlacasa</a></span><a class="more" href="https://github.com/mlacasa/photo-birder">GitHub<svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
   </div>
 </footer>
 <dialog id="visor" aria-label="Captura ampliada">
   <div class="viewer-actions"><span id="caption"></span><a id="open-full" class="more" target="_blank" rel="noopener">Tamaño real <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="round" aria-label="Cerrar captura" autofocus><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
   <div class="viewer-body"><img alt=""></div>
+  <div class="photo-tools" hidden>
+    <button type="button" class="round" data-direction="-1" aria-label="Fotografía anterior"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 5-7 7 7 7"/></svg></button>
+    <span aria-live="polite" aria-atomic="true"><strong id="photo-name"></strong><em id="photo-scientific" lang="la"></em></span>
+    <button type="button" class="round" data-direction="1" aria-label="Fotografía siguiente"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9.3 5 7 7-7 7"/></svg></button>
+  </div>
 </dialog>
 </body>
 </html>

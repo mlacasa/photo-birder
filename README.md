@@ -12,7 +12,7 @@ Empieza con copias de las fotos y sus XMP. Las asignaciones pueden escribir meta
 - [Practicar con tres aves de muestra y una salida ficticia](https://github.com/mlacasa/photo-birder/releases/download/v0.8.14/Photo-birder-practica.zip) en un catálogo vacío.
 - [Fuentes de la aplicación](https://github.com/mlacasa/photo-birder/releases/download/v0.8.14/Photo-birder-0.8.14-fuentes.zip) · [Huellas SHA-256](https://github.com/mlacasa/photo-birder/releases/download/v0.8.14/SHA256SUMS.txt) · [Novedades](https://github.com/mlacasa/photo-birder/releases/tag/v0.8.14).
 
-La clasificación manual funciona sin eBird ni modelos descargados. Si quieres identificar con Aves Caesar, la descarga opcional es de unos 1,9 GB. Las imágenes de las capturas se generaron con IA para ilustrar el programa. Las salidas de demostración son ficticias.
+La clasificación manual funciona sin eBird ni modelos descargados. Si quieres identificar con Aves Caesar, la descarga opcional es de unos 1,9 GB. Las cinco fotografías de la [portada](https://mlacasa.github.io/photo-birder/) son de © [mlacasa](https://github.com/mlacasa). Las ilustraciones de las capturas y del ejercicio se generaron con IA. Las salidas de demostración son ficticias.
 
 ![Foto y ficha del abejaruco en Photo-birder](assets/foto.png)
 

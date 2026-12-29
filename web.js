@@ -26,10 +26,48 @@ one(".top").addEventListener("focusout", event => {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) menu(false);
 });
 
+const viewer = one("#visor");
+const bigImage = one("img", viewer);
+const photoTools = one(".photo-tools", viewer);
+
+function setPreview(url, description, photo = false) {
+  viewer.classList.toggle("photo-mode", photo);
+  viewer.setAttribute("aria-label", photo ? "Fotografía completa" : "Captura ampliada");
+  if (photoTools) photoTools.hidden = !photo;
+  bigImage.src = url;
+  bigImage.alt = description;
+  one("#caption").textContent = photo ? "© mlacasa" : description;
+  one("#open-full").href = url;
+}
+
+function swipe(element, advance) {
+  let finger;
+  element.addEventListener("touchstart", e => {
+    finger = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  element.addEventListener("touchend", e => {
+    if (!finger) return;
+    const dx = finger.clientX - e.changedTouches[0].clientX;
+    const dy = finger.clientY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) advance(Math.sign(dx));
+    finger = null;
+  }, {passive:true});
+}
+
 const hero = one(".hero");
 if (hero) {
   const birds = all(".scene");
+  const photoLink = one("#photo-open");
+  const progress = one(".track span");
+  progress.style.width = 100 / birds.length + "%";
+  one("#number-of-birds").textContent = String(birds.length).padStart(2, "0");
   let current = 0;
+  function showPhoto() {
+    const active = birds[current];
+    setPreview(active.src, active.alt, true);
+    one("#photo-name").textContent = active.dataset.species;
+    one("#photo-scientific").textContent = active.dataset.scientific;
+  }
   function change(delta) {
     current = (current + delta + birds.length) % birds.length;
     birds.forEach((bird, index) => {
@@ -37,26 +75,30 @@ if (hero) {
       bird.setAttribute("aria-hidden", String(index !== current));
     });
     one("#current").textContent = String(current + 1).padStart(2, "0");
-    one(".track span").style.transform = "translateX(" + current * 100 + "%)";
+    progress.style.transform = "translateX(" + current * 100 + "%)";
     one("#bird").textContent = birds[current].dataset.species;
     one("#latin").textContent = birds[current].dataset.scientific;
+    photoLink.href = birds[current].src;
+    if (viewer.open && !photoTools.hidden) showPhoto();
   }
   all("[data-shift]").forEach(b => b.addEventListener("click", () => change(+b.dataset.shift)));
-  one(".controls").addEventListener("keydown", event => {
-    if (event.key === "ArrowRight") change(1);
-    if (event.key === "ArrowLeft") change(-1);
-  });
-  let finger;
-  hero.addEventListener("touchstart", e => {
-    finger = e.touches.length === 1 ? e.touches[0] : null;
-  }, {passive:true});
-  hero.addEventListener("touchend", e => {
-    if (!finger) return;
-    const dx = finger.clientX - e.changedTouches[0].clientX;
-    const dy = finger.clientY - e.changedTouches[0].clientY;
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) change(Math.sign(dx));
-    finger = null;
-  }, {passive:true});
+  function arrow(e) {
+    if (e.key === "ArrowRight") change(1);
+    if (e.key === "ArrowLeft") change(-1);
+  }
+  one(".carousel").addEventListener("keydown", arrow);
+  swipe(hero, change);
+  if (typeof viewer.showModal === "function") {
+    photoLink.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      showPhoto();
+      viewer.showModal();
+    });
+    all("[data-direction]", viewer).forEach(b => b.addEventListener("click", () => change(+b.dataset.direction)));
+    viewer.addEventListener("keydown", e => { if (!photoTools.hidden) arrow(e); });
+    swipe(bigImage, delta => { if (!photoTools.hidden) change(delta); });
+  }
 
   const steps = all(".step");
   const views = all(".screens figure");
@@ -81,16 +123,11 @@ if (hero) {
   reflectSection();
   window.addEventListener("hashchange", reflectSection);
 }
-const viewer = one("#visor");
 if (typeof viewer.showModal === "function") {
-  const large = one("img", viewer);
   all("[data-zoom]").forEach(link => link.addEventListener("click", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    large.src = link.href;
-    large.alt = one("img", link).alt;
-    one("#caption").textContent = large.alt;
-    one("#open-full").href = link.href;
+    setPreview(link.href, one("img", link).alt);
     viewer.showModal();
   }));
   one("button", viewer).addEventListener("click", () => viewer.close());
