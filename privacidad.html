@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad y créditos · Photo-birder</title>
+  <meta name="description" content="Datos de la web y de la aplicación, servicios de ubicación, descargas, licencia, imágenes de muestra y créditos de Photo-birder.">
+  <link rel="canonical" href="https://mlacasa.github.io/photo-birder/privacidad.html">
+  <meta name="theme-color" content="#0c1212">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacidad y créditos · Photo-birder">
+  <meta property="og:description" content="Datos de la web y de la aplicación, servicios de ubicación, descargas, licencia, imágenes de muestra y créditos de Photo-birder.">
+  <meta property="og:image" content="https://mlacasa.github.io/photo-birder/assets/portada.jpg">
+  <meta property="og:image:alt" content="Abejaruco europeo, ilustración generada con IA">
+  <meta property="og:url" content="https://mlacasa.github.io/photo-birder/privacidad.html">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/buho.png">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="web.js"></script>
+</head>
+<body class="inside privacidad">
+<a href="#contenido" class="skip">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="Photo-birder, inicio"><img src="assets/buho.png" width="48" height="48" alt="">Photo-birder</a>
+    <nav id="nav" aria-label="Principal">
+    <a href="./">Inicio</a>
+    <a href="./#como-funciona">Cómo funciona</a>
+    <a href="primeros-pasos.html">Primeros pasos</a>
+    <a href="ayuda.html">Ayuda</a>
+    </nav>
+    <div class="top-actions">
+       <a class="btn outline small" href="descargar.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Descargar<span class="wide"> beta</span></a>
+       <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+<article class="wrap article">
+<div class="intro"><p class="eyebrow">Photo-birder</p><h1>Privacidad y <em>créditos.</em></h1><p class="lead">Esta web presenta una beta gratuita. Para descargarla puedes acceder directamente al ZIP, sin formulario, cuenta ni correo electrónico.</p></div>
+<h2>Web y descargas</h2>
+<p>El sitio sirve sus imágenes, tipografías y código desde GitHub Pages. No incluye publicidad, formularios, herramientas de seguimiento ni cookies propias de análisis. <a href="https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages registra la dirección IP por seguridad</a>. Consulta la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement">política de privacidad de GitHub</a>.</p>
+<p>GitHub Releases permite consultar el <a href="https://docs.github.com/es/rest/releases/assets">número de descargas de cada archivo</a>. Una persona puede descargarlo más de una vez. Ese recuento no identifica quién instaló el programa.</p>
+<h2>Opiniones voluntarias</h2>
+<p>Los mensajes y adjuntos que publiques en las <a href="https://github.com/mlacasa/photo-birder/issues">incidencias de GitHub</a> serán públicos y estarán asociados a tu usuario. Comparte únicamente la información necesaria para entender el problema. Oculta nombres personales, ubicaciones sensibles y rutas de archivos.</p>
+<h2 id="gps">Fotos, ubicación y servicios externos</h2>
+<p>El catálogo y las recetas de revelado se guardan en tu equipo. La aplicación puede escribir metadatos en las fotos y sus XMP. Usa copias para las pruebas. Las fotos se analizan localmente. El identificador opcional descarga sus <a href="https://huggingface.co/avescaesar/bird-detect-classify">modelos de Aves Caesar desde Hugging Face</a>.</p>
+<p>El mapa solicita teselas de la zona visible a OpenStreetMap. Al seleccionar una foto con GPS o consultar su lugar, el programa puede enviar las coordenadas a Nominatim para proponer datos geográficos. Esos servicios están activos por defecto. Consulta la <a href="https://osmfoundation.org/wiki/Privacy_Policy">política de OpenStreetMap Foundation</a>. Al abrir una salida de eBird, el navegador visita su página con el identificador de la lista.</p>
+<p>Para trabajar con lugares sensibles, utiliza el programa sin conexión desde antes de abrir el catálogo. También puedes cerrar el programa y configurar <code>geocoding_enabled</code> y <code>map_network_enabled</code> como <code>false</code> en el archivo <code>config.json</code> de la carpeta de datos. Conserva antes una copia del archivo. Revisa los metadatos de cada JPG que vayas a publicar.</p>
+<h2>Autor, licencia y créditos</h2>
+<p>Photo-birder es un proyecto personal de <a href="https://github.com/mlacasa">mlacasa</a>, independiente de <a href="https://ebird.org/">eBird</a> y <a href="https://github.com/avescaesar/aves-caesar-desktop">Aves Caesar</a>. Para contactar sobre el proyecto utiliza la <a href="ayuda.html#comentarios">sección de comentarios</a>.</p>
+<p>La aplicación se distribuye bajo GNU AGPL versión 3 o posterior. Las <a href="https://github.com/mlacasa/photo-birder/releases/download/v0.8.14/Photo-birder-0.8.14-fuentes.zip">fuentes correspondientes a la beta 0.8.14</a> y los avisos de terceros acompañan al paquete de Windows. Los datos del mapa proceden de <a href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap</a>.</p>
+<p>El búho es el avatar del autor. El abejaruco, el martín pescador y la abubilla son imágenes de muestra generadas con IA. Las capturas proceden de la aplicación con datos de práctica. Las fichas de muestra carecen de valor como registros de observación.</p>
+<p>Tipografías <a href="assets/OFL-Manrope.txt">Manrope</a> y <a href="assets/OFL-Newsreader.txt">Newsreader</a>, bajo licencia SIL Open Font License.</p>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+       <a class="brand" href="./" aria-label="Photo-birder, inicio"><img src="assets/buho.png" width="48" height="48" alt="">Photo-birder</a>
+       <div class="footlinks"><a href="primeros-pasos.html">Primeros pasos</a><a href="ayuda.html">Ayuda</a><a href="https://github.com/mlacasa/photo-birder/releases/tag/v0.8.14">Novedades</a><a href="https://github.com/mlacasa/photo-birder/releases/download/v0.8.14/Photo-birder-0.8.14-fuentes.zip">Código fuente</a><a href="privacidad.html">Privacidad y créditos</a></div>
+    </div>
+    <div class="footer-note"><span>Proyecto personal de <a href="https://github.com/mlacasa">mlacasa</a> · Imágenes de muestra generadas con IA</span><a class="more" href="https://github.com/mlacasa/photo-birder">GitHub<svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+  </div>
+</footer>
+<dialog id="visor" aria-label="Captura ampliada">
+  <div class="viewer-actions"><span id="caption"></span><a id="open-full" class="more" target="_blank" rel="noopener">Tamaño real <svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" class="round" aria-label="Cerrar captura" autofocus><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+  <div class="viewer-body"><img alt=""></div>
+</dialog>
+</body>
+</html>
