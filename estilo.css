@@ -89,6 +89,7 @@ button,a{transition:background-color .2s,color .2s,border-color .2s,box-shadow .
 .hero .lead{margin-top:19px;width:min(27em,51%);text-wrap:pretty}
 .hero .actions{margin-top:32px}
 .meta{margin-top:17px;font-size:14px;letter-spacing:.006em;gap:12px;color:#c2ccca;line-height:1.5}
+.hero .meta a{color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
 .meta b{font-size:16px;font-weight:700;color:#9daead}
 .carousel{justify-content:space-between;padding-bottom:clamp(32px,2.9vw,48px)}
 .controls{gap:12px}

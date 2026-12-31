@@ -26,6 +26,13 @@ one(".top").addEventListener("focusout", event => {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) menu(false);
 });
 
+function showLinkedAnswer() {
+  const answer = document.getElementById(location.hash.slice(1));
+  if (answer?.matches(".faq details")) answer.open = true;
+}
+showLinkedAnswer();
+window.addEventListener("hashchange", showLinkedAnswer);
+
 const viewer = one("#visor");
 const bigImage = one("img", viewer);
 const photoTools = one(".photo-tools", viewer);
